@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7C3AED"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="960" height="560" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="32" y="38" font-size="18" font-weight="700" fill="#0F172A">01 · 宏观三层系统架构 (System Context)</text>
+
+  <!-- Layer 1: Camunda 8 -->
+  <rect x="30" y="60" width="900" height="114" rx="12" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="48" y="84" font-size="13" font-weight="700" fill="#1D4ED8">编排与运维层 · Camunda 8</text>
+
+  <rect x="54" y="96" width="384" height="64" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="246" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A8A">Zeebe Engine</text>
+  <text x="246" y="144" text-anchor="middle" font-size="12" fill="#475569">Outer Loop 宏观状态机 · 断点续跑 · 波次调度</text>
+
+  <rect x="522" y="96" width="384" height="64" rx="10" fill="#FFFFFF" stroke="#60A5FA" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="714" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#1E3A8A">Camunda Operate</text>
+  <text x="714" y="144" text-anchor="middle" font-size="12" fill="#475569">底层 Workflow 实例与 Step 运维观测</text>
+
+  <line x1="438" y1="128" x2="514" y2="128" stroke="#3B82F6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="448" y="106" width="64" height="18" rx="9" fill="#DBEAFE"/>
+  <text x="480" y="119" text-anchor="middle" font-size="11" font-weight="600" fill="#1D4ED8">状态同步</text>
+
+  <!-- Layer 2: Migration Harness -->
+  <rect x="30" y="212" width="900" height="170" rx="12" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+  <text x="48" y="236" font-size="13" font-weight="700" fill="#6D28D9">Migration Harness 引擎层 · TypeScript (Node.js)</text>
+
+  <!-- Left: AgentRunner -->
+  <rect x="50" y="252" width="256" height="112" rx="10" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="178" y="278" text-anchor="middle" font-size="14" font-weight="700" fill="#4C1D95">AgentRunner 统一适配层</text>
+  <text x="178" y="302" text-anchor="middle" font-size="12" fill="#475569">Phase 1: LocalAgentRunner</text>
+  <text x="178" y="320" text-anchor="middle" font-size="11.5" fill="#64748B">(本地 CLI / OpenCode)</text>
+  <text x="178" y="342" text-anchor="middle" font-size="12" fill="#475569">Phase 2: RemoteAgentRunner</text>
+  <text x="178" y="358" text-anchor="middle" font-size="11.5" fill="#64748B">(Group AI Platform HTTP)</text>
+
+  <!-- Center: External Job Workers -->
+  <rect x="352" y="252" width="256" height="112" rx="10" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="480" y="280" text-anchor="middle" font-size="14" font-weight="700" fill="#4C1D95">External Job Workers</text>
+  <text x="480" y="305" text-anchor="middle" font-size="12" fill="#475569">Planner · Dev Inner-Loop · Verifier</text>
+  <text x="480" y="326" text-anchor="middle" font-size="12" fill="#475569">White-box A · Black-box · Consolidation</text>
+  <rect x="410" y="338" width="140" height="18" rx="9" fill="#EDE9FE"/>
+  <text x="480" y="351" text-anchor="middle" font-size="11" font-weight="600" fill="#5B21B6">连接 Zeebe 执行外环节点</text>
+
+  <!-- Right: Lightweight Dashboard -->
+  <rect x="654" y="252" width="256" height="112" rx="10" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="782" y="280" text-anchor="middle" font-size="14" font-weight="700" fill="#4C1D95">轻量 Migration Dashboard</text>
+  <text x="782" y="305" text-anchor="middle" font-size="12" fill="#475569">37 Features / 75 Cases 总进度</text>
+  <text x="782" y="326" text-anchor="middle" font-size="12" fill="#475569">切片状态 · 一次通过率 · 错误点</text>
+  <text x="782" y="347" text-anchor="middle" font-size="11.5" fill="#64748B">Trace 与缺陷报告索引</text>
+
+  <!-- Horizontal arrows inside Layer 2 -->
+  <line x1="352" y1="308" x2="314" y2="308" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arrow-indigo)"/>
+  <line x1="608" y1="308" x2="646" y2="308" stroke="#7C3AED" stroke-width="1.8" marker-end="url(#arrow-indigo)"/>
+
+  <!-- Vertical connector Zeebe <-> Workers -->
+  <polyline points="384,160 384,194 480,194 480,244" fill="none" stroke="#3B82F6" stroke-width="1.8" marker-end="url(#arrow-blue)" marker-start="url(#arrow-blue)"/>
+  <rect x="348" y="184" width="170" height="20" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1"/>
+  <text x="433" y="198" text-anchor="middle" font-size="11" font-weight="600" fill="#1D4ED8">gRPC / REST 拉取与回写任务</text>
+
+  <!-- Layer 3: Execution & Artifacts -->
+  <rect x="30" y="420" width="900" height="116" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="48" y="444" font-size="13" font-weight="700" fill="#334155">执行环境与产物层</text>
+
+  <rect x="50" y="456" width="256" height="66" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="178" y="482" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">Legacy Test Suite</text>
+  <text x="178" y="504" text-anchor="middle" font-size="12" fill="#475569">Java Selenium · 37 Features / 75 Cases</text>
+
+  <rect x="352" y="456" width="256" height="66" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="480" y="482" text-anchor="middle" font-size="14" font-weight="700" fill="#1E293B">AUT 被测系统环境</text>
+  <text x="480" y="504" text-anchor="middle" font-size="12" fill="#475569">同环境双跑 · 单用例数据隔离</text>
+
+  <rect x="654" y="456" width="256" height="66" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="782" y="482" text-anchor="middle" font-size="14" font-weight="700" fill="#065F46">Target Test Suite &amp; Artifacts</text>
+  <text x="782" y="504" text-anchor="middle" font-size="12" fill="#475569">TS + playwright-bdd · 基线与 Trace</text>
+
+  <!-- Horizontal arrows inside Layer 3 -->
+  <line x1="306" y1="489" x2="344" y2="489" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <rect x="307" y="468" width="44" height="16" rx="8" fill="#E2E8F0"/>
+  <text x="329" y="480" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">基线</text>
+
+  <line x1="654" y1="489" x2="616" y2="489" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <rect x="610" y="468" width="44" height="16" rx="8" fill="#E2E8F0"/>
+  <text x="632" y="480" text-anchor="middle" font-size="10" font-weight="600" fill="#334155">验证</text>
+
+  <!-- Vertical connector Workers -> Target Test Suite -->
+  <polyline points="480,364 480,400 782,400 782,448" fill="none" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <rect x="560" y="390" width="150" height="20" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="635" y="404" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">读写代码 / 执行门禁验证</text>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="960" height="540" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="32" y="38" font-size="18" font-weight="700" fill="#0F172A">04 · 三层漏斗验收门禁 &amp; Dev / Verifier 硬隔离</text>
+
+  <!-- Left Panel: Verification Gate Funnel -->
+  <rect x="30" y="62" width="434" height="448" rx="14" fill="#ECFDF5" fill-opacity="0.65" stroke="#10B981" stroke-width="1.5"/>
+  <text x="50" y="88" font-size="14" font-weight="700" fill="#065F46">外环权威三层漏斗 (Verification Gate)</text>
+
+  <!-- Gate 1 -->
+  <rect x="52" y="106" width="390" height="90" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="247" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#065F46">Gate 1 · 白盒 A (确定性静态门禁)</text>
+  <text x="247" y="155" text-anchor="middle" font-size="12" fill="#475569">0 Token · 秒级 · 纯脚本 / TS AST 检查</text>
+  <text x="247" y="175" text-anchor="middle" font-size="11.5" fill="#64748B">锁 .feature · 禁 waitForTimeout / XPath / Steps locator</text>
+
+  <!-- Gate 2 -->
+  <rect x="64" y="222" width="366" height="90" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="247" y="248" text-anchor="middle" font-size="14" font-weight="700" fill="#065F46">Gate 2 · 黑盒 (真实浏览器连跑对账)</text>
+  <text x="247" y="271" text-anchor="middle" font-size="12" fill="#475569">连续 2-3 次全绿防抖 · 留存 Playwright Trace</text>
+  <text x="247" y="291" text-anchor="middle" font-size="11.5" fill="#64748B">与旧 Java Selenium 黄金基线自动对账</text>
+
+  <!-- Gate 3 -->
+  <rect x="76" y="338" width="342" height="90" rx="10" fill="#FFFFFF" stroke="#059669" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="247" y="364" text-anchor="middle" font-size="14" font-weight="700" fill="#065F46">Gate 3 · 白盒 B (独立 Verifier 语义审计)</text>
+  <text x="247" y="387" text-anchor="middle" font-size="12" fill="#475569">全新只读会话 · 对账旧 Java 与新 TS 代码</text>
+  <text x="247" y="407" text-anchor="middle" font-size="11.5" fill="#64748B">拦截断言弱化与隐含业务校验漏测</text>
+
+  <line x1="247" y1="196" x2="247" y2="214" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <line x1="247" y1="312" x2="247" y2="330" stroke="#10B981" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- Bottom Funnel Outcome Pill -->
+  <rect x="52" y="450" width="390" height="40" rx="20" fill="#FFFFFF" stroke="#059669" stroke-width="1.5"/>
+  <text x="247" y="475" text-anchor="middle" font-size="12.5" font-weight="700" fill="#065F46">三层全绿 → 切片 Done   |   任一层拦截 → 结构化打回</text>
+
+  <!-- Right Panel: Four-Layer Physical Isolation -->
+  <rect x="496" y="62" width="434" height="448" rx="14" fill="#FFF1F2" fill-opacity="0.55" stroke="#FDA4AF" stroke-width="1.5"/>
+  <text x="516" y="88" font-size="14" font-weight="700" fill="#9F1239">Dev vs Verifier 四层物理隔离</text>
+
+  <!-- Dev Agent Card -->
+  <rect x="520" y="106" width="386" height="80" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="713" y="134" text-anchor="middle" font-size="14" font-weight="700" fill="#4C1D95">Dev Agent · 读写权限</text>
+  <text x="713" y="156" text-anchor="middle" font-size="12" fill="#5B21B6">Camunda Task: agent.dev.migrate</text>
+  <text x="713" y="174" text-anchor="middle" font-size="11.5" fill="#64748B">拥有 Target Test Suite 读写与命令执行权限</text>
+
+  <!-- Red Isolation Barrier -->
+  <line x1="510" y1="214" x2="916" y2="214" stroke="#F43F5E" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="556" y="200" width="314" height="26" rx="13" fill="#FFE4E6" stroke="#F43F5E" stroke-width="1.2"/>
+  <text x="713" y="217" text-anchor="middle" font-size="11.5" font-weight="700" fill="#BE123C">硬隔离红线：严禁传递 Dev 对话历史与自述</text>
+
+  <!-- Objective Artifacts Card -->
+  <rect x="520" y="244" width="386" height="98" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="713" y="271" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E293B">仅传递 4 项客观事实产物</text>
+  <text x="713" y="297" text-anchor="middle" font-size="12" fill="#475569">① Legacy Java 源码     ② Target TS 代码 Diff</text>
+  <text x="713" y="321" text-anchor="middle" font-size="12" fill="#475569">③ 白盒 A 静态报告     ④ 黑盒结果与 Trace 摘要</text>
+
+  <!-- Verifier Agent Card -->
+  <rect x="520" y="374" width="386" height="116" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="713" y="402" text-anchor="middle" font-size="14" font-weight="700" fill="#065F46">Verifier Agent · 强制只读</text>
+  <text x="713" y="425" text-anchor="middle" font-size="12" fill="#047857">Camunda Task: agent.verifier.audit · 全新空会话</text>
+  <text x="713" y="446" text-anchor="middle" font-size="11.5" fill="#475569">Runtime 锁定只读工具 · 可选异构模型与低温度</text>
+  <text x="713" y="468" text-anchor="middle" font-size="12" font-weight="600" fill="#065F46">仅输出结构化 JSON (PASS / REJECT + 缺陷清单)</text>
+
+  <!-- Connectors -->
+  <line x1="713" y1="186" x2="713" y2="236" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow-slate)"/>
+  <line x1="713" y1="342" x2="713" y2="366" stroke="#10B981" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+</svg>

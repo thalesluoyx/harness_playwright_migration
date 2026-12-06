@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="960" height="450" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="32" y="38" font-size="18" font-weight="700" fill="#0F172A">05 · Target Test Suite 四层架构与 IDE 追踪链路</text>
+
+  <!-- Left Stack: 4 Layers -->
+  <!-- Layer 1 -->
+  <rect x="30" y="64" width="610" height="74" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="50" y="93" font-size="14" font-weight="700" fill="#1E3A8A">Layer 1 · BDD 契约层 (features/*.feature)</text>
+  <rect x="498" y="75" width="124" height="22" rx="11" fill="#DBEAFE"/>
+  <text x="560" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#1D4ED8">不可变业务契约</text>
+  <text x="50" y="118" font-size="12" fill="#475569">37 个标准 Gherkin 文件 · Tester 零学习成本直接编写与维护</text>
+
+  <!-- Layer 2 -->
+  <rect x="30" y="160" width="610" height="74" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="50" y="189" font-size="14" font-weight="700" fill="#4C1D95">Layer 2 · Step 绑定层 (steps/*.steps.ts)</text>
+  <rect x="498" y="171" width="124" height="22" rx="11" fill="#EDE9FE"/>
+  <text x="560" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="#5B21B6">AST 禁写 locator</text>
+  <text x="50" y="214" font-size="12" fill="#475569">playwright-bdd Given / When / Then 薄胶水 · 仅做参数映射与调用页面对象</text>
+
+  <!-- Layer 3 -->
+  <rect x="30" y="256" width="610" height="74" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="50" y="285" font-size="14" font-weight="700" fill="#065F46">Layer 3 · Page Object &amp; 组件层 (pages/ + components/)</text>
+  <rect x="518" y="267" width="104" height="22" rx="11" fill="#D1FAE5"/>
+  <text x="570" y="282" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">语义定位器</text>
+  <text x="50" y="310" font-size="12" fill="#475569">替代旧 biz model · 优先 getByRole / getByLabel / getByTestId 与业务动作</text>
+
+  <!-- Layer 4 -->
+  <rect x="30" y="352" width="610" height="74" rx="10" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6" filter="url(#shadow)"/>
+  <text x="50" y="381" font-size="14" font-weight="700" fill="#1E293B">Layer 4 · Foundation Fixture 层 (fixtures/ + support/)</text>
+  <rect x="498" y="363" width="124" height="22" rx="11" fill="#E2E8F0"/>
+  <text x="560" y="378" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">test.extend 注入</text>
+  <text x="50" y="406" font-size="12" fill="#475569">注入登录态 storageState、环境配置、API 造数与清理助手 (精简后 Common)</text>
+
+  <!-- Downward Layer Arrows -->
+  <line x1="335" y1="138" x2="335" y2="152" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <line x1="335" y1="234" x2="335" y2="248" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <line x1="335" y1="330" x2="335" y2="344" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+
+  <!-- Right Sidebar: IDE Click-Through Chain -->
+  <rect x="672" y="64" width="258" height="362" rx="14" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="801" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#1D4ED8">VS Code IDE 全链路点击跳转</text>
+
+  <rect x="696" y="110" width="210" height="42" rx="8" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.4"/>
+  <text x="801" y="136" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1E3A8A">.feature 步骤文本</text>
+
+  <line x1="801" y1="152" x2="801" y2="180" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="716" y="157" width="170" height="18" rx="9" fill="#DBEAFE"/>
+  <text x="801" y="170" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1D4ED8">Ctrl+Click (Cucumber 插件)</text>
+
+  <rect x="696" y="188" width="210" height="42" rx="8" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.4"/>
+  <text x="801" y="214" text-anchor="middle" font-size="12.5" font-weight="600" fill="#4C1D95">steps/*.steps.ts</text>
+
+  <line x1="801" y1="230" x2="801" y2="258" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="716" y="235" width="170" height="18" rx="9" fill="#DBEAFE"/>
+  <text x="801" y="248" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1D4ED8">Go to Definition (原生 TS)</text>
+
+  <rect x="696" y="266" width="210" height="42" rx="8" fill="#FFFFFF" stroke="#10B981" stroke-width="1.4"/>
+  <text x="801" y="292" text-anchor="middle" font-size="12.5" font-weight="600" fill="#065F46">pages/*.page.ts</text>
+
+  <line x1="801" y1="308" x2="801" y2="336" stroke="#2563EB" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <rect x="736" y="313" width="130" height="18" rx="9" fill="#DBEAFE"/>
+  <text x="801" y="326" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1D4ED8">Fixture 类型注入</text>
+
+  <rect x="696" y="344" width="210" height="42" rx="8" fill="#FFFFFF" stroke="#64748B" stroke-width="1.4"/>
+  <text x="801" y="370" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1E293B">fixtures/*.fixture.ts</text>
+
+  <text x="801" y="410" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1E40AF">内置 .vscode/settings.json 开箱即用</text>
+</svg>

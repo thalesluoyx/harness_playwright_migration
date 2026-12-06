@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E11D48"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="960" height="540" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="32" y="38" font-size="18" font-weight="700" fill="#0F172A">02 · 外环编排状态机 (Camunda 8 Outer Loop)</text>
+
+  <!-- Top Strip: Macro Milestones -->
+  <rect x="30" y="62" width="204" height="78" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="132" y="92" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E293B">1. Planner 扫描分拣</text>
+  <text x="132" y="114" text-anchor="middle" font-size="11.5" fill="#475569">淘汰旧封装 · 排 37 切片序</text>
+
+  <rect x="262" y="62" width="204" height="78" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="364" y="92" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E293B">2. 极简 Foundation</text>
+  <text x="364" y="114" text-anchor="middle" font-size="11.5" fill="#475569">配置 · 登录态 · 造数基座</text>
+
+  <rect x="494" y="62" width="204" height="78" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="596" y="92" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E293B">3. Pathfinder Slices</text>
+  <text x="596" y="114" text-anchor="middle" font-size="11.5" fill="#475569">3-5 核心切片串行沉淀组件</text>
+
+  <rect x="726" y="62" width="204" height="78" rx="10" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="828" y="92" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1D4ED8">4. 波次并发调度</text>
+  <text x="828" y="114" text-anchor="middle" font-size="11.5" fill="#475569">剩余 32-34 切片 · 共享只读</text>
+
+  <line x1="234" y1="101" x2="254" y2="101" stroke="#3B82F6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="466" y1="101" x2="486" y2="101" stroke="#3B82F6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="698" y1="101" x2="718" y2="101" stroke="#3B82F6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- Connector from Step 4 into Outer Loop Dispatch -->
+  <polyline points="828,140 828,162 98,162 98,214" fill="none" stroke="#3B82F6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+
+  <!-- Main Outer Loop Container -->
+  <rect x="30" y="178" width="900" height="334" rx="14" fill="#EFF6FF" fill-opacity="0.45" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="48" y="202" font-size="13" font-weight="700" fill="#1D4ED8">Outer Loop · Camunda 8 BPMN 状态机 (单个 Migration Slice 流转)</text>
+
+  <!-- Row 1 Nodes -->
+  <rect x="50" y="222" width="96" height="72" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="98" y="253" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1E3A8A">派发切片</text>
+  <text x="98" y="274" text-anchor="middle" font-size="11" fill="#475569">波次队列取件</text>
+
+  <rect x="176" y="222" width="186" height="72" rx="10" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="269" y="251" text-anchor="middle" font-size="13.5" font-weight="700" fill="#4C1D95">Dev Inner-Loop Worker</text>
+  <text x="269" y="273" text-anchor="middle" font-size="11.5" fill="#5B21B6">单会话自治 · 预算 6-8 轮</text>
+
+  <rect x="392" y="222" width="180" height="72" rx="10" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="482" y="251" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065F46">Verification Gate</text>
+  <text x="482" y="273" text-anchor="middle" font-size="11.5" fill="#047857">权威三层漏斗验收门禁</text>
+
+  <rect x="602" y="228" width="104" height="60" rx="30" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="654" y="263" text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A">全部通过?</text>
+
+  <rect x="748" y="222" width="164" height="72" rx="10" fill="#ECFDF5" stroke="#059669" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="830" y="248" text-anchor="middle" font-size="13" font-weight="700" fill="#065F46">Done &amp; 全量回归</text>
+  <text x="830" y="267" text-anchor="middle" font-size="11" fill="#047857">更新 Dashboard 进度</text>
+  <text x="830" y="283" text-anchor="middle" font-size="11" fill="#047857">末期收敛 + 75 Case 回归</text>
+
+  <!-- Row 1 Arrows -->
+  <line x1="146" y1="258" x2="168" y2="258" stroke="#3B82F6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="362" y1="258" x2="384" y2="258" stroke="#3B82F6" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <line x1="572" y1="258" x2="594" y2="258" stroke="#10B981" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <line x1="706" y1="258" x2="740" y2="258" stroke="#10B981" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <text x="723" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">PASS</text>
+
+  <!-- Row 2: Reject & Retry / Human Fallback -->
+  <rect x="578" y="366" width="152" height="58" rx="29" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="654" y="400" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">外环打回 &lt; 上限?</text>
+
+  <!-- Decision to Retry check -->
+  <line x1="654" y1="288" x2="654" y2="358" stroke="#E11D48" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <rect x="626" y="314" width="56" height="20" rx="10" fill="#FFE4E6"/>
+  <text x="654" y="328" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">REJECT</text>
+
+  <!-- Retry Loop back to Dev Worker -->
+  <polyline points="578,395 269,395 269,302" fill="none" stroke="#D97706" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <rect x="304" y="384" width="246" height="22" rx="11" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="427" y="399" text-anchor="middle" font-size="11.5" font-weight="600" fill="#92400E">是 · 带结构化缺陷清单重开全新 Dev 会话</text>
+
+  <!-- Human Fallback User Task -->
+  <rect x="762" y="360" width="150" height="70" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.8" filter="url(#shadow)"/>
+  <text x="837" y="386" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400E">Camunda User Task</text>
+  <text x="837" y="404" text-anchor="middle" font-size="11.5" font-weight="600" fill="#B45309">人工兜底介入</text>
+  <text x="837" y="421" text-anchor="middle" font-size="10.5" fill="#78350F">仅卡死触发 · 调优后重投</text>
+
+  <line x1="730" y1="395" x2="754" y2="395" stroke="#E11D48" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <text x="742" y="385" text-anchor="middle" font-size="11" font-weight="700" fill="#BE123C">否</text>
+
+  <!-- Human Fallback loop back to Verification Gate -->
+  <polyline points="837,430 837,472 482,472 482,302" fill="none" stroke="#D97706" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-amber)"/>
+  <rect x="572" y="461" width="172" height="22" rx="11" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/>
+  <text x="658" y="476" text-anchor="middle" font-size="11" font-weight="600" fill="#92400E">人工修复或调优后重投门禁</text>
+</svg>
